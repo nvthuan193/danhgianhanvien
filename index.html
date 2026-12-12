@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đánh giá NV</title>
+<meta name="description" content="Ứng dụng đánh giá nhân viên hằng tháng – BVLX/NX">
+<meta name="theme-color" content="#2f7f7b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Đánh giá NV">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root { --teal: #2f7f7b; --teal-dk: #1f5d5a; --cream: #fdf3e4; }
+  html, body { margin: 0; height: 100%; background: var(--teal); overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #khung { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top, 0px);
+           width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: #f4f1ea; }
+  #cho { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         gap: 18px; background: linear-gradient(160deg, #3a9590, var(--teal-dk)); color: var(--cream);
+         transition: opacity .35s; z-index: 2; padding: 24px; text-align: center; }
+  #cho img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #cho b { font-size: 20px; letter-spacing: .2px; }
+  .vong { width: 28px; height: 28px; border: 3px solid rgba(253,243,228,.3); border-top-color: var(--cream);
+          border-radius: 50%; animation: q 0.9s linear infinite; }
+  @keyframes q { to { transform: rotate(360deg); } }
+  #loi { display: none; max-width: 320px; font-size: 15px; line-height: 1.5; }
+  #loi a { display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 12px;
+           background: var(--cream); color: var(--teal-dk); font-weight: 700; text-decoration: none; }
+  .an { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="cho">
+  <img src="icon-192.png" alt="">
+  <b>Đánh giá nhân viên</b>
+  <div class="vong" id="vong"></div>
+  <div id="loi">Mạng chậm hoặc không tải được ứng dụng.<br>
+    <a id="mo" target="_blank" rel="noopener">Mở trực tiếp</a></div>
+</div>
+<iframe id="khung" title="Đánh giá nhân viên" allow="clipboard-write"></iframe>
+<script>
+  // Link ứng dụng Apps Script (ô E5 sheet Cài đặt). Đổi link thì chỉ sửa dòng này.
+  var LINK = 'https://script.google.com/macros/s/AKfycbxvMu3fUccwCVmflwIn7YtYIxqlOfm7oLbMwssatBMnSJuY7bi8vPrwUKwQzNo0sqq-kg/exec';
+  var cho = document.getElementById('cho'), khung = document.getElementById('khung'), xong = false;
+  document.getElementById('mo').href = LINK;
+  khung.addEventListener('load', function () { xong = true; cho.classList.add('an'); });
+  khung.src = LINK;
+  setTimeout(function () {
+    if (xong) return;
+    document.getElementById('vong').style.display = 'none';
+    document.getElementById('loi').style.display = 'block';
+  }, 20000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
