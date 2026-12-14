@@ -1,5 +1,5 @@
 // Chỉ lưu sẵn "vỏ" app (trang, biểu tượng) để mở nhanh. Dữ liệu đánh giá luôn lấy trực tiếp từ Google, không lưu.
-var BAN = 'danhgia-v1', VO = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
+var BAN = 'bvlx-v2', VO = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(BAN).then(function (c) { return c.addAll(VO); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== BAN; }).map(function (k) { return caches.delete(k); })); }));
