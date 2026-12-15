@@ -45,15 +45,30 @@
 <script>
   // Link ứng dụng Apps Script (ô E5 sheet Cài đặt). Đổi link thì chỉ sửa dòng này.
   var LINK = 'https://script.google.com/macros/s/AKfycbxvMu3fUccwCVmflwIn7YtYIxqlOfm7oLbMwssatBMnSJuY7bi8vPrwUKwQzNo0sqq-kg/exec';
-  var cho = document.getElementById('cho'), khung = document.getElementById('khung'), xong = false;
+  var cho = document.getElementById('cho'), khung = document.getElementById('khung'), xong = false, lan = 0;
   document.getElementById('mo').href = LINK;
   khung.addEventListener('load', function () { xong = true; cho.classList.add('an'); });
-  khung.src = LINK;
-  setTimeout(function () {
-    if (xong) return;
-    document.getElementById('vong').style.display = 'none';
-    document.getElementById('loi').style.display = 'block';
-  }, 20000);
+  function taiApp() {
+    var ma = ++lan; xong = false;
+    cho.classList.remove('an');
+    document.getElementById('vong').style.display = '';
+    document.getElementById('loi').style.display = 'none';
+    khung.src = LINK;
+    setTimeout(function () {
+      if (xong || ma !== lan) return;
+      document.getElementById('vong').style.display = 'none';
+      document.getElementById('loi').style.display = 'block';
+    }, 20000);
+  }
+  taiApp();
+  // Android giữ app chạy ở nền nhiều ngày → mở lại vẫn thấy bản cũ.
+  // Nếu app nằm ở nền quá 30 phút, khi mở lại sẽ tự tải bản mới nhất (đã ghi nhớ đăng nhập nên vào thẳng).
+  var NGHI_PHUT = 30, anLuc = 0;
+  function moLai() { if (anLuc && Date.now() - anLuc > NGHI_PHUT * 60000) taiApp(); anLuc = 0; }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') anLuc = Date.now(); else moLai();
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) taiApp(); });
   // Ghi nhớ đăng nhập: ứng dụng (chạy trong khung Google) gửi "mã ghi nhớ" ra đây để lưu trên điện thoại. Không lưu mã PIN.
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || !e.data.bvlx) return;
