@@ -54,6 +54,15 @@
     document.getElementById('vong').style.display = 'none';
     document.getElementById('loi').style.display = 'block';
   }, 20000);
+  // Ghi nhớ đăng nhập: ứng dụng (chạy trong khung Google) gửi "mã ghi nhớ" ra đây để lưu trên điện thoại. Không lưu mã PIN.
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || !e.data.bvlx) return;
+    try {
+      if (e.data.bvlx === 'nho-lay') e.source.postMessage({ bvlx: 'nho', v: localStorage.getItem('bvlx_nho') }, e.origin);
+      else if (e.data.bvlx === 'nho-luu' && typeof e.data.v === 'string' && e.data.v.length < 200) localStorage.setItem('bvlx_nho', e.data.v);
+      else if (e.data.bvlx === 'nho-xoa') localStorage.removeItem('bvlx_nho');
+    } catch (x) {}
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
 </body>
